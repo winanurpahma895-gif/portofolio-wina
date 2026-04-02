@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio Wina Nurpahma</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #ffffff;
+      color: #333;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* BACKGROUND AESTHETIC */
+    body::before {
+      content: "";
+      position: fixed;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(255,182,193,0.4), transparent 70%);
+      top: -100px;
+      left: -100px;
+      z-index: -1;
+      filter: blur(80px);
+      animation: float 6s ease-in-out infinite;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(255,105,180,0.3), transparent 70%);
+      bottom: -100px;
+      right: -100px;
+      z-index: -1;
+      filter: blur(80px);
+      animation: float 8s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(20px); }
+      100% { transform: translateY(0px); }
+    }
+
+    /* NAVBAR */
+    nav {
+      position: fixed;
+      width: 100%;
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #ff4da6;
+      margin-left: 15px;
+      font-weight: 500;
+    }
+
+    /* HERO */
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .hero img {
+      width: 150px;
+      border-radius: 50%;
+      border: 3px solid white;
+      box-shadow: 0 0 25px #ff99cc, 0 0 50px #ff66b2;
+      transition: 0.4s;
+    }
+
+    .hero img:hover {
+      transform: scale(1.05);
+    }
+
+    .name {
+      font-size: 2.5rem;
+      margin-top: 15px;
+      color: #ff4da6;
+      text-shadow: 0 0 10px #ff99cc, 0 0 20px #ff66b2;
+    }
+
+    .typing {
+      margin-top: 10px;
+      color: #666;
+    }
+
+    .btn {
+      margin-top: 20px;
+      padding: 10px 25px;
+      border-radius: 25px;
+      border: none;
+      background: pink;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      box-shadow: 0 0 15px pink;
+    }
+
+    /* SECTION */
+    section {
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #ff4da6;
+    }
+
+    /* CARD */
+    .card {
+      max-width: 500px;
+      margin: auto;
+      padding: 20px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.6);
+      backdrop-filter: blur(15px);
+      box-shadow: 0 10px 30px rgba(255,105,180,0.2);
+    }
+
+    /* SLIDER */
+    .slider {
+      position: relative;
+      max-width: 300px;
+      margin: 20px auto;
+      overflow: hidden;
+      border-radius: 20px;
+    }
+
+    .slides {
+      display: flex;
+      transition: transform 0.5s ease;
+    }
+
+    .slides img {
+      width: 300px;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(255,105,180,0.4);
+    }
+
+    .prev, .next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,192,203,0.7);
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+      border-radius: 50%;
+    }
+
+    .prev { left: 10px; }
+    .next { right: 10px; }
+
+    .prev:hover, .next:hover {
+      background: pink;
+    }
+
+    /* SKILLS */
+    .skills span {
+      display: inline-block;
+      margin: 10px;
+      padding: 8px 15px;
+      border-radius: 20px;
+      background: pink;
+      color: white;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 20px;
+      text-align: center;
+      background: #ffe6f2;
+      margin-top: 40px;
+    }
+
+    /* ANIMATION */
+    .fade {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: 1s;
+    }
+
+    .fade.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+  </style>
+</head>
+
+<body>
+
+<nav>
+  <a href="#">Wina</a>
+  <div>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <img src="foto-wina .jpeg">
+  <h1 class="name">Wina Nurpahma</h1>
+  <p class="typing" id="typing"></p>
+  <button class="btn" onclick="scrollToAbout()">Kenalan Yuk</button>
+</div>
+
+<section id="about" class="fade">
+  <h2>About Me</h2>
+
+  <!-- SLIDER FOTO -->
+  <div class="slider">
+    <div class="slides" id="slides">
+      <img src="foto 2.jpeg">
+      <img src="foto 3.jpeg">
+      <img src="foto 4.jpeg">
+    </div>
+    <button class="prev" onclick="prevSlide()">❮</button>
+    <button class="next" onclick="nextSlide()">❯</button>
+  </div>
+
+  <div class="card">
+    <p>
+      Haii! 👋 Aku <b>Wina Nurpahma</b>, pelajar jurusan <b>RPL</b> dari 
+      <b>SMK Santana 2 Cibatu</b>.
+      <br><br>
+      Aku lagi mempersiapkan diri untuk PKL ✨  
+      Tertarik di dunia teknologi & desain aesthetic 💻💖
+      <br><br>
+      Walaupun masih belajar, aku terus berkembang untuk jadi developer profesional 🚀
+    </p>
+  </div>
+</section>
+
+<section class="fade">
+  <h2>Skills</h2>
+  <div class="skills">
+    <span>HTML</span>
+    <span>CSS</span>
+    <span>JavaScript</span>
+    <span>Canva</span>
+    <span>Aesthetic 😆</span>
+  </div>
+</section>
+
+<section id="contact" class="fade">
+  <h2>Contact</h2>
+  <div class="card">
+    <p>Email: winanurpahma895@email.com</p>
+    <p>Instagram: @winanpp</p>
+  </div>
+</section>
+
+<footer>
+  © 2026 Wina Nurpahma 💖
+</footer>
+
+<script>
+  // typing
+  const text = "Pelajar SMK | Siap PKL | Future Developer";
+  let i = 0;
+  function typing() {
+    if (i < text.length) {
+      document.getElementById("typing").innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typing, 50);
+    }
+  }
+  typing();
+
+  function scrollToAbout() {
+    document.getElementById("about").scrollIntoView({ behavior: "smooth" });
+  }
+
+  // slider
+  let index = 0;
+  const slides = document.getElementById("slides");
+  const totalSlides = slides.children.length;
+
+  function showSlide() {
+    slides.style.transform = `translateX(-${index * 300}px)`;
+  }
+
+  function nextSlide() {
+    index = (index + 1) % totalSlides;
+    showSlide();
+  }
+
+  function prevSlide() {
+    index = (index - 1 + totalSlides) % totalSlides;
+    showSlide();
+  }
+
+  setInterval(nextSlide, 3000);
+
+  // fade
+  const faders = document.querySelectorAll(".fade");
+  window.addEventListener("scroll", () => {
+    faders.forEach(el => {
+      if (el.getBoundingClientRect().top < window.innerHeight - 50) {
+        el.classList.add("show");
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
